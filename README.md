@@ -1,4 +1,4 @@
-# Vue 실습 과제: 날씨 대시보드
+# 실시간 날씨 대시보드 (Vue 3 실습 과제)
 
 Vue 3 + Vue Router + Pinia + Element Plus로 만든 실시간 날씨 대시보드입니다. OpenWeatherMap API로 실시간 기온/기상/대기질을 조회하고, Leaflet 지도를 클릭해 임의 위치의 날씨도 확인할 수 있습니다.
 
@@ -13,12 +13,53 @@ Vue 3 + Vue Router + Pinia + Element Plus로 만든 실시간 날씨 대시보�
 - 전국 날씨 통계 페이지 (평균 기온, 최고/최저 기온 지역, 관측 도시 수, 즐겨찾기 수)
 - 기타 외부 API 연동 (adviceslip.com 오늘의 한마디)
 
+## 기술 스택
+
+| 영역 | 기술 |
+| :-- | :-- |
+| Framework | Vue 3 (Composition API), Vite |
+| 라우팅 / 상태관리 | Vue Router, Pinia |
+| UI | Element Plus, @element-plus/icons-vue |
+| 지도 | Leaflet |
+| HTTP / 외부 API | axios, OpenWeatherMap (Current Weather, Air Pollution), Advice Slip API |
+| 코드 품질 | ESLint, oxlint, Prettier |
+| 배포 | Vercel |
+
+## 로컬 실행
+
+**요구 사항:** Node.js 20.19+ 또는 22.12+
+
+```bash
+npm install
+cp .env.example .env.local   # 아래 환경 변수 입력
+npm run dev                  # http://localhost:5173
+```
+
+| 명령어 | 설명 |
+| :-- | :-- |
+| `npm run dev` | 개발 서버 실행 |
+| `npm run build` | 프로덕션 빌드 (`dist/`) |
+| `npm run preview` | 빌드 결과 미리보기 |
+| `npm run lint` | oxlint + ESLint 검사 |
+
 ### 환경 변수
 
 OpenWeatherMap API 키가 필요합니다. 프로젝트 루트에 `.env.local` 파일을 만들고 아래처럼 채워주세요 (`.env.example` 참고, 이 파일은 git에 커밋되지 않습니다):
 
 ```
 VITE_OPENWEATHER_API_KEY=발급받은_키
+```
+
+## 프로젝트 구조
+
+```
+src/
+├── views/        # 라우트 페이지 (Home, Detail, Stats, About, NotFound)
+├── components/   # 재사용 컴포넌트 (exercise/: 과제 지정 실습 컴포넌트)
+├── services/     # 외부 API 호출 (weatherApi.js, adviceApi.js)
+├── stores/       # Pinia 스토어 (단위 설정, 즐겨찾기)
+├── data/         # 도시 id·좌표·이름 메타데이터
+└── router/       # 라우트 정의 (지연 로딩, 404)
 ```
 
 ## 배포 (Vercel)
